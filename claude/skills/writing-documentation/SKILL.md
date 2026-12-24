@@ -72,6 +72,10 @@ confirmed, describe the destination in prose instead of guessing —
 
 ## Structure
 
+A document with a table of contents is laid out in this order: the title,
+an opening on what the document is for (or whatever else suits it),
+the table of contents heading, the list, then the sections from `##`.
+
 ```markdown
 # Title <!-- omit from toc -->
 
@@ -80,13 +84,19 @@ One or two sentences on what this document answers.
 #### Table of Contents <!-- omit from toc -->
 
 - [First Section](#first-section)
+
+## First Section
 ```
 
 - `####` for the table of contents heading is deliberate: it does not deserve
   h2 sizing.
-- The title and the table of contents itself are both left out of the table
-  of contents.
-- A short document needs no table of contents at all.
+- The title and the table of contents heading both carry the marker,
+  so neither lists itself.
+- Add a table of contents to a document that is a little long
+  or has several sections.
+  A short document, or one with only a couple of sections, needs none.
+- A document with no table of contents carries no `omit from toc` marker
+  anywhere: the marker says a list exists and this heading stays out of it.
 - Every fenced block declares a language. Use `text` for anything with no
   better answer.
 
